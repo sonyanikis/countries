@@ -1,0 +1,353 @@
+@font-face {
+    font-family: "NunitoSans";
+    src: url(fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf) format("truetype");
+    font-weight: 300 800;
+}
+
+:root {
+    --grey950: #111517;
+    --grey400: #808080;
+    --grey350: #979797;
+    --grey300: #B2B2B2;
+    --grey250: #C4C4C4;
+    --grey50: #FCFCFC;
+    --blue950: #202C36;
+    --blue900: #2B3844;
+    --white: white;
+    --black: black;
+    --preset-light-weight: 300;
+    --preset-regular-weight: 400;
+    --preset-semibold-weight: 600;
+}
+
+.text-preset-1 {
+    font-family: "NunitoSans", "Arial", sans-serif;
+    font-size: 32px;
+    line-height: 137.5%;
+    letter-spacing: 0px;
+    font-weight: 800;
+}
+
+.text-preset-2 {
+    font-family: "NunitoSans", "Arial", sans-serif;
+    font-size: 24px;
+    line-height: 137.5%;
+    letter-spacing: 0px;
+    font-weight: 800;
+}
+
+.text-preset-3 {
+    font-family: "NunitoSans", "Arial", sans-serif;
+    font-size: 18px;
+    line-height: 145%;
+    letter-spacing: 0px;
+    font-weight: 800;
+}
+
+.text-preset-4 {
+    font-family: "NunitoSans", "Arial", sans-serif;
+    font-size: 16px;
+    line-height: 200%;
+    letter-spacing: 0px;
+}
+
+.text-preset-5 {
+    font-family: "NunitoSans", "Arial", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0px;
+}
+
+.text-preset-6 {
+    font-family: "NunitoSans", "Arial", sans-serif;
+    font-size: 12px;
+    line-height: 135%;
+    letter-spacing: 0px;
+}
+
+
+/* Сброс */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Общие настройки вcей таблицы */
+
+body {
+    background-color: var(--blue950);
+    margin: 0;
+}
+
+.wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+
+}
+
+/* Навигация */
+
+.nav__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 80.5px;
+    height: 80px;
+    background-color: var(--blue900);
+    color: white;
+    margin: 0;
+}
+
+.nav__theme {
+    display: flex;
+    font-weight: var(--preset-semibold-weight);
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.nav__theme::before {
+    content: "";
+    background-image: url("image/sun.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* Общие настройки контента */
+
+.countries {
+    padding: 0px 80.5px;
+    margin: 48px 0px;
+}
+
+/* Поисковая строка */
+
+.countries__searchbox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 44px;
+}
+
+.countries__form {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    background-color: var(--blue900);
+    width: 480px;
+    /* фиксированная ширина, нужна ли? как сделать динамичной? если проставляю максимальную, у меня она съеживается по размеру*/
+    height: 56px;
+    border-radius: 5px;
+    color: var(--white);
+    padding: 0px 32px;
+    gap: 24px;
+}
+
+.countries__input {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+}
+
+.countries__form::before {
+    content: "";
+    background-image: url("image/search.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 17.5px;
+    height: 17.5px;
+}
+
+/* Это будущий фильтр, пока сделала просто как блок с текстом */
+
+.countries__filter {
+    display: flex;
+    background-color: var(--blue900);
+    width: 200px;
+    height: 56px;
+    padding: 0 24px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.countries__btn {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    color: var(--white);
+}
+
+.countries__btn::after {
+    content: "";
+    background-image: url("image/expand-more.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 9px;
+    height: 5.25px;
+}
+
+/* Карточка */
+
+.countries__card {
+    width: 100%;
+    background-color: var(--blue900);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.countries__img {
+    width: 100%;
+    height: 160px;
+}
+
+.countries__img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.countries__text {
+    padding: 0px 24px 48px;
+    color: var(--white);
+}
+
+.countries__title {
+    margin: 22px 0px 16px;
+}
+
+.countries__about {
+    margin-bottom: 8px;
+    font-weight: 300;
+    line-height: 16px;
+}
+
+.countries__about:last-child {
+    margin-bottom: 0;
+}
+
+.countries__label {
+    font-weight: 600;
+    line-height: 16px;
+}
+
+/* Сетка карточек */
+
+.countries__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 72px;
+    margin: 48px 0px;
+}
+
+/* Адаптив */
+
+@media (max-width: 1200px) {
+    .countries__cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 72px;
+    }
+}
+
+@media (max-width: 850px) { /* а вот тут добавила еще один размер, потому что на этом размере слипалассь поисковая строка с фильтром некрасиво */
+
+    .countries__searchbox {
+        gap: 8px;
+}
+
+@media (max-width: 768px) {
+
+    .countries__cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px; /* решила добавить меньшее расстояние, чтобы карточки не плющились */
+        margin: 0 55px;
+    }
+
+    .countries {
+        padding: 0 40px;
+    }
+
+    .nav__title {
+        font-size: 14px;
+    }
+
+    .countries__searchbox {
+        gap: 8px;
+}
+
+}
+
+@media (max-width: 500px) { /* { очень стремно сжимается, подумала, что будет лучше добавить промежуточный этап */
+        .countries {
+        padding: 0 16px;
+    }
+
+    .countries__cards {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .countries__searchbox {
+        flex-direction: column;
+        align-items: self-start;
+        gap: 40px;
+    }
+
+    .countries__form {
+        width: 343px;
+        height: 48px;
+    }
+
+    .nav__body {
+        padding: 0px 16px;
+    }
+}
+
+@media (max-width: 385px) {
+
+    .countries {
+        padding: 0 16px;
+    }
+
+    .countries__cards {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .nav__title {
+        font-size: 14px;
+    }
+
+    .nav__body {
+        padding: 0px 16px;
+    }
+
+    .nav__theme {
+        font-size: 12px;
+        line-height: 135%;
+        letter-spacing: 0px;
+    }
+
+    .countries__searchbox {
+        flex-direction: column;
+        align-items: self-start;
+        gap: 40px;
+        margin-bottom: 32px;
+    }
+
+    .countries__form {
+        width: 343px;
+        height: 48px;
+    }
+}
+
+/* на самых маленьких экранах изображения вообще наверное исчезнут, как то может быть стоит фиксировать мин. ширину? */
